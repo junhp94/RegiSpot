@@ -24,7 +24,7 @@ A web app for group-based session registration — badminton, tennis, basketball
 The app was originally built on AWS (Lambda + DynamoDB + Cognito + S3 + CloudFront). It was migrated to cut costs to zero while keeping the same feature set:
 
 - **GitHub Pages** hosts the static Vite build. It's free and deploys automatically on push to `main`.
-- **Render free tier** runs the Express API. It spins down after 15 min of inactivity; a GitHub Actions cron pings `/health` every 10 minutes to keep it warm.
+- **Render free tier** runs the Express API. It spins down after 15 min of inactivity; an [UptimeRobot](https://uptimerobot.com) HTTP(S) monitor pings `https://regispot.onrender.com/health` every 5 minutes to keep it warm.
 - **Neon** provides serverless Postgres with a generous free tier. The pooled connection string keeps the app within Neon's connection limits.
 - **Custom JWT auth** replaces Cognito. Passwords are hashed with bcrypt (cost 10); tokens are signed HS256, valid for 7 days, and stored in `localStorage` (not cookies — the frontend on `github.io` and the API on `onrender.com` are cross-origin, so third-party cookies would be blocked by modern browsers).
 
@@ -49,8 +49,7 @@ The app was originally built on AWS (Lambda + DynamoDB + Cognito + S3 + CloudFro
 │       └── app.js         # Express app factory (imported by tests too)
 ├── .github/workflows/
 │   ├── pages.yml          # Build + deploy frontend to GitHub Pages
-│   ├── api-ci.yml         # Run server tests against a Postgres service container
-│   └── keep-warm.yml      # Ping /health every 10 min to prevent Render cold starts
+│   └── api-ci.yml         # Run server tests against a Postgres service container
 └── render.yaml            # Render service config (rootDir: server)
 ```
 

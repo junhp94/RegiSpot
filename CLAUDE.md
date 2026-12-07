@@ -108,5 +108,5 @@ PORT=3000
 ## Deployment
 
 - **Frontend:** GitHub Actions → `npm run build` with `VITE_BASE=/RegiSpot/` → GitHub Pages
-- **Backend:** Render free tier — auto-deploys from `server/` directory; keep-warm cron hits /health every 10 min
+- **Backend:** Render free tier — auto-deploys from `server/` directory; an UptimeRobot HTTP(S) monitor ("RegiSpot API") hits /health every 5 min to keep it warm (configured in UptimeRobot, not in this repo)
 - **Database:** Neon free tier (Postgres 16)
